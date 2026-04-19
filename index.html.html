@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ليث سلطان العبادي – Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8C96A;
+      --gold-pale: #F5E6B2;
+      --gold-dark: #8B6914;
+      --black: #0A0A0A;
+      --black-soft: #111111;
+      --black-mid: #1A1A1A;
+      --black-card: #141414;
+      --white: #FAF7F0;
+      --text-dim: #9A8A6A;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Tajawal', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ─── NOISE OVERLAY ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* ─── GOLD DECORATIVE LINE ─── */
+    .gold-rule {
+      width: 60px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 0 auto 1.5rem;
+    }
+
+    /* ─── NAVIGATION ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 3rem;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+
+    nav .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--gold);
+      letter-spacing: 0.12em;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex; gap: 2.5rem;
+    }
+
+    nav ul a {
+      text-decoration: none;
+      color: var(--text-dim);
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    nav ul a:hover { color: var(--gold-light); }
+
+    /* ─── HERO ─── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      overflow: hidden;
+    }
+
+    /* Radial glow */
+    #hero::after {
+      content: '';
+      position: absolute;
+      top: 40%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Diagonal gold lines */
+    .hero-lines {
+      position: absolute; inset: 0;
+      overflow: hidden; pointer-events: none;
+    }
+    .hero-lines::before, .hero-lines::after {
+      content: '';
+      position: absolute;
+      width: 1px;
+      height: 80%;
+      background: linear-gradient(to bottom, transparent, rgba(201,168,76,0.3), transparent);
+      top: 10%;
+    }
+    .hero-lines::before { left: 15%; transform: rotate(-8deg); }
+    .hero-lines::after  { right: 15%; transform: rotate(8deg); }
+
+    .hero-inner { position: relative; z-index: 2; }
+
+    .hero-badge {
+      display: inline-block;
+      border: 1px solid rgba(201,168,76,0.4);
+      color: var(--gold);
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      padding: 0.45rem 1.4rem;
+      margin-bottom: 2rem;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      background: linear-gradient(135deg, var(--gold-pale) 0%, var(--gold) 40%, var(--gold-dark) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: fadeUp 0.9s 0.1s ease both;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1rem, 3vw, 1.5rem);
+      color: var(--text-dim);
+      margin: 1.2rem 0 2.5rem;
+      animation: fadeUp 1s 0.2s ease both;
+    }
+
+    .hero-tagline {
+      max-width: 600px;
+      margin: 0 auto 3rem;
+      font-size: 0.9rem;
+      line-height: 1.9;
+      color: rgba(250,247,240,0.6);
+      animation: fadeUp 1s 0.3s ease both;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+      color: var(--black);
+      font-family: 'Tajawal', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 1rem 2.8rem;
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+      transition: opacity 0.3s, transform 0.3s;
+      animation: fadeUp 1s 0.4s ease both;
+    }
+    .cta-btn:hover { opacity: 0.85; transform: translateY(-2px); }
+
+    /* ─── SECTIONS ─── */
+    section {
+      position: relative; z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 6rem 2rem;
+    }
+
+    .section-label {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-label h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      background: linear-gradient(135deg, var(--gold-pale), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-label p {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      color: var(--text-dim);
+      font-size: 1rem;
+    }
+
+    /* ─── ABOUT ─── */
+    #about-section {
+      background: var(--black-soft);
+    }
+
+    #about-section section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-deco {
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .about-deco .ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.2);
+    }
+    .about-deco .ring:nth-child(1) { width: 260px; height: 260px; }
+    .about-deco .ring:nth-child(2) { width: 200px; height: 200px; border-color: rgba(201,168,76,0.35); }
+    .about-deco .ring:nth-child(3) { width: 140px; height: 140px; border-color: rgba(201,168,76,0.5); }
+
+    .about-deco .icon-center {
+      width: 90px; height: 90px;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem;
+      position: relative; z-index: 2;
+      box-shadow: 0 0 40px rgba(201,168,76,0.3);
+    }
+
+    .about-text h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--gold-light);
+      margin-bottom: 1.2rem;
+    }
+
+    .about-text p {
+      font-size: 0.92rem;
+      line-height: 2;
+      color: rgba(250,247,240,0.75);
+    }
+
+    /* ─── SKILLS ─── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-card {
+      background: var(--black-card);
+      border: 1px solid rgba(201,168,76,0.12);
+      padding: 2rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .skill-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      transform: scaleX(0);
+      transition: transform 0.4s;
+    }
+    .skill-card:hover { border-color: rgba(201,168,76,0.35); transform: translateY(-4px); }
+    .skill-card:hover::before { transform: scaleX(1); }
+
+    .skill-icon {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .skill-card h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .skill-card p {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      line-height: 1.7;
+    }
+
+    /* ─── PROJECTS ─── */
+    #projects-section {
+      background: linear-gradient(180deg, var(--black) 0%, var(--black-soft) 100%);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    .project-card {
+      background: var(--black-card);
+      border: 1px solid rgba(201,168,76,0.15);
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s;
+    }
+    .project-card:hover { transform: translateY(-6px); }
+
+    .project-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .project-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: rgba(201,168,76,0.08);
+      position: absolute;
+      top: 1rem; left: 1.5rem;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .project-tag {
+      display: inline-block;
+      background: rgba(201,168,76,0.1);
+      color: var(--gold);
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.9rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .project-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--gold-light);
+      margin-bottom: 1.2rem;
+      line-height: 1.4;
+    }
+
+    .project-card ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .project-card ul li {
+      font-size: 0.83rem;
+      color: rgba(250,247,240,0.65);
+      padding: 0.45rem 0;
+      border-bottom: 1px solid rgba(201,168,76,0.07);
+      padding-right: 1.2rem;
+      position: relative;
+      line-height: 1.6;
+    }
+    .project-card ul li::before {
+      content: '◆';
+      position: absolute;
+      right: 0;
+      color: var(--gold);
+      font-size: 0.5rem;
+      top: 0.7rem;
+    }
+
+    .project-goal {
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      color: var(--gold);
+      font-style: italic;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.95rem;
+    }
+
+    /* ─── OBJECTIVE ─── */
+    #objective-section {
+      background: var(--black);
+    }
+
+    .objective-box {
+      border: 1px solid rgba(201,168,76,0.25);
+      padding: 4rem;
+      text-align: center;
+      position: relative;
+      max-width: 750px;
+      margin: 0 auto;
+      background: var(--black-card);
+    }
+
+    .objective-box::before, .objective-box::after {
+      content: '';
+      position: absolute;
+      width: 30px; height: 30px;
+      border-color: var(--gold);
+      border-style: solid;
+    }
+    .objective-box::before { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
+    .objective-box::after  { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
+
+    .quote-mark {
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      color: rgba(201,168,76,0.15);
+      line-height: 0.5;
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+
+    .objective-box p {
+      font-size: 1rem;
+      line-height: 2;
+      color: rgba(250,247,240,0.8);
+    }
+
+    /* ─── CONTACT ─── */
+    #contact-section {
+      background: var(--black-soft);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .contact-item {
+      background: var(--black-card);
+      border: 1px solid rgba(201,168,76,0.12);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: border-color 0.3s, transform 0.3s;
+      text-decoration: none;
+      display: block;
+    }
+    .contact-item:hover { border-color: var(--gold); transform: translateY(-4px); }
+
+    .contact-item .contact-icon {
+      font-size: 1.8rem;
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+
+    .contact-item .contact-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .contact-item .contact-val {
+      font-size: 0.82rem;
+      color: rgba(250,247,240,0.7);
+      word-break: break-all;
+      direction: ltr;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      border-top: 1px solid rgba(201,168,76,0.1);
+      text-align: center;
+      padding: 2.5rem 2rem;
+      color: var(--text-dim);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+    }
+
+    footer span { color: var(--gold); }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── DIVIDER ─── */
+    .gold-divider {
+      display: flex; align-items: center; gap: 1rem;
+      margin: 0 auto 4rem;
+      max-width: 300px;
+    }
+    .gold-divider::before, .gold-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+    .gold-divider::after {
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+    .gold-divider .diamond {
+      width: 8px; height: 8px;
+      background: var(--gold);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      nav ul { gap: 1.2rem; }
+      nav ul a { font-size: 0.7rem; }
+
+      #about-section section {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        text-align: center;
+      }
+
+      .objective-box { padding: 2.5rem 1.5rem; }
+      section { padding: 4rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">L · S · A</div>
+    <ul>
+      <li><a href="#about">عنّي</a></li>
+      <li><a href="#skills">المهارات</a></li>
+      <li><a href="#projects">المشاريع</a></li>
+      <li><a href="#contact">تواصل</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div id="hero">
+    <div class="hero-lines"></div>
+    <div class="hero-inner">
+      <div class="hero-badge">GIS Analyst · محلل بيانات جغرافية</div>
+      <h1 class="hero-name">ليث سلطان<br>العبادي</h1>
+      <p class="hero-title">Bachelor of Geography — University of Jordan</p>
+      <p class="hero-tagline">
+        أستخدم التقنيات الجغرافية وتحليل البيانات المكانية<br>
+        لدعم اتخاذ القرار وحل المشكلات البيئية والتنموية
+      </p>
+      <a href="#contact" class="cta-btn">تواصل معي</a>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div id="about" style="background: var(--black-soft);">
+    <section id="about-section">
+      <div class="about-deco">
+        <div class="ring"></div>
+        <div class="ring"></div>
+        <div class="ring"></div>
+        <div class="icon-center">🌍</div>
+      </div>
+      <div class="about-text reveal">
+        <h3>من أنا؟</h3>
+        <p>
+          خريج جغرافيا من الجامعة الأردنية، أمتلك اهتمامًا قويًا في مجال نظم المعلومات الجغرافية (GIS) والاستشعار عن بعد. أعمل على تطوير مهاراتي في تحليل البيانات المكانية واستخدام الأدوات الجغرافية لتحويل البيانات إلى رؤى عملية تساعد في فهم الظواهر البيئية واتخاذ قرارات أفضل.
+        </p>
+        <br>
+        <p>
+          لديّ القدرة على التعامل مع الخرائط والصور الفضائية، وتحليل الأنماط الجغرافية، بالإضافة إلى مهارات تقنية في استخدام الأدوات الرقمية. أسعى للحصول على فرصة عمل أستطيع من خلالها تطبيق معرفتي وتطوير خبرتي في بيئة احترافية.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <!-- SKILLS -->
+  <div id="skills" style="background: var(--black);">
+    <section>
+      <div class="section-label reveal">
+        <div class="gold-rule"></div>
+        <h2>المهارات</h2>
+        <p>Skills & Expertise</p>
+      </div>
+      <div class="gold-divider"><div class="diamond"></div></div>
+      <div class="skills-grid">
+        <div class="skill-card reveal">
+          <div class="skill-icon">🗺️</div>
+          <h4>تحليل البيانات الجغرافية</h4>
+          <p>Geospatial Analysis — استخلاص الأنماط والرؤى من البيانات المكانية</p>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon">📡</div>
+          <h4>نظم المعلومات الجغرافية</h4>
+          <p>GIS — رسم الخرائط وإدارة البيانات الجغرافية الرقمية</p>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon">🛰️</div>
+          <h4>الاستشعار عن بعد</h4>
+          <p>Remote Sensing — تحليل الصور الفضائية ورصد التغيرات</p>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon">📊</div>
+          <h4>Microsoft 365</h4>
+          <p>Excel · Word · PowerPoint — إعداد تقارير وتحليلات احترافية</p>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon">💻</div>
+          <h4>أساسيات HTML</h4>
+          <p>بناء صفحات ويب بسيطة وهيكلة المحتوى الرقمي</p>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon">📝</div>
+          <h4>البحث الأكاديمي</h4>
+          <p>إعداد التقارير وتحليل المعلومات ومهارات البحث العلمي</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PROJECTS -->
+  <div id="projects" style="background: var(--black-soft);">
+    <section id="projects-section">
+      <div class="section-label reveal">
+        <div class="gold-rule"></div>
+        <h2>المشاريع</h2>
+        <p>Academic Projects</p>
+      </div>
+      <div class="gold-divider"><div class="diamond"></div></div>
+      <div class="projects-grid">
+        <div class="project-card reveal">
+          <div class="project-num">01</div>
+          <div class="project-tag">Remote Sensing · 2004</div>
+          <h3>تحليل صورة فضائية – منطقة البحر الميت</h3>
+          <ul>
+            <li>تحليل صورة فضائية لدراسة التغيرات الجغرافية والبيئية</li>
+            <li>استخدام تقنيات الاستشعار عن بعد لاستخراج المعلومات</li>
+            <li>تحديد التغيرات في المساحة والخصائص الطبيعية</li>
+          </ul>
+          <p class="project-goal">🎯 فهم التأثيرات البيئية والتغيرات الجغرافية في المنطقة</p>
+        </div>
+        <div class="project-card reveal">
+          <div class="project-num">02</div>
+          <div class="project-tag">Environmental Study · Hydrology</div>
+          <h3>الحفاظ على مياه حوض اليرموك من التلوث</h3>
+          <ul>
+            <li>دراسة أهمية حماية الموارد المائية في حوض اليرموك</li>
+            <li>تحليل مصادر التلوث وتأثيرها على البيئة</li>
+            <li>اقتراح حلول للحد من التلوث والحفاظ على جودة المياه</li>
+          </ul>
+          <p class="project-goal">🎯 دعم الاستدامة البيئية وإدارة الموارد المائية</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- OBJECTIVE -->
+  <div id="objective" style="background: var(--black);">
+    <section id="objective-section">
+      <div class="section-label reveal">
+        <div class="gold-rule"></div>
+        <h2>الهدف الوظيفي</h2>
+        <p>Career Objective</p>
+      </div>
+      <div class="gold-divider"><div class="diamond"></div></div>
+      <div class="objective-box reveal">
+        <span class="quote-mark">"</span>
+        <p>
+          أسعى للحصول على فرصة عمل في مجال نظم المعلومات الجغرافية (GIS) أو تحليل البيانات، حيث يمكنني تطبيق مهاراتي في تحليل البيانات المكانية والمساهمة في تقديم حلول عملية مبنية على البيانات لدعم المشاريع البيئية والتنموية.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <!-- CONTACT -->
+  <div id="contact" style="background: var(--black-soft);">
+    <section id="contact-section">
+      <div class="section-label reveal">
+        <div class="gold-rule"></div>
+        <h2>تواصل معي</h2>
+        <p>Get In Touch</p>
+      </div>
+      <div class="gold-divider"><div class="diamond"></div></div>
+      <div class="contact-grid">
+        <a href="tel:0770084190" class="contact-item reveal">
+          <span class="contact-icon">📞</span>
+          <span class="contact-label">الهاتف</span>
+          <span class="contact-val">0770084190</span>
+        </a>
+        <a href="mailto:laithsultan113@gmail.com" class="contact-item reveal">
+          <span class="contact-icon">✉️</span>
+          <span class="contact-label">البريد الإلكتروني</span>
+          <span class="contact-val">laithsultan113@gmail.com</span>
+        </a>
+        <a href="https://www.linkedin.com/in/laith-alabbade-5571b5393" target="_blank" class="contact-item reveal">
+          <span class="contact-icon">🔗</span>
+          <span class="contact-label">LinkedIn</span>
+          <span class="contact-val">laith-alabbade</span>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>ليث سلطان العبادي</span> — GIS Analyst · محلل بيانات جغرافية
+    <br><br>
+    <div class="gold-rule" style="margin-top:1rem;"></div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Smooth nav
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  </script>
+</body>
+</html>
